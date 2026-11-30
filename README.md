@@ -58,6 +58,16 @@ the stop when the rule was switched off.
 | [`scripts/02-triage.py`](scripts/02-triage.py) | The script that pulls a finding and the CloudTrail activity behind it |
 | [`scripts/02-remediate/trail-restart.yaml`](scripts/02-remediate/trail-restart.yaml) | The CloudFormation template for the automatic restart: function, rule, schedule and least-privilege roles |
 
+## Related work
+
+- [azure-security-portfolio](https://github.com/mattmumbach/azure-security-portfolio) - this AWS
+  account's CloudTrail, plus Azure Activity and Entra ID audit logs, sent to Microsoft Sentinel. AWS
+  is connected through an OIDC role with no stored keys, and three KQL detections are tested against
+  must-catch and must-not-catch data. One of them alerts when CloudTrail logging is stopped - the
+  attack that project 2 above restarts automatically.
+- [ics-ot-security-labs](https://github.com/mattmumbach/ics-ot-security-labs) - OT network
+  detection: Modbus/TCP traffic in a simulated control network, with Zeek detections.
+
 ## Roadmap
 
 These are not started or not finished. Each one is added here when it is done.
